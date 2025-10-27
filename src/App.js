@@ -1,25 +1,47 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import MovieApp from "./MovieApp";
+import "./App.css";
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    return ( <
+        Router >
+        <
+        div className = "app" >
+        <
+        nav className = "navbar" >
+        <
+        h1 > My Movie < /h1> <
+        div >
+        <
+        Link to = "/"
+        style = {
+            { textDecoration: "none" } } >
+        <
+        button > Home < /button> <
+        /Link> <
+        Link to = "/favorites"
+        style = {
+            { textDecoration: "none" } } >
+        <
+        button > Favorites < /button> <
+        /Link> <
+        /div> <
+        /nav>
+
+        <
+        Routes >
+        <
+        Route path = "/"
+        element = { < MovieApp / > }
+        /> <
+        Route path = "/favorites"
+        element = { < MovieApp showFavorites / > }
+        /> <
+        /Routes> <
+        /div> <
+        /Router>
+    );
 }
 
 export default App;

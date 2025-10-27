@@ -1,38 +1,222 @@
-.App {
-  text-align: center;
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background-color: #1e1e1e;
+    color: #fff;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.app {
+    background-color: #1e1e1e;
+    min-height: 100vh;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+
+/* ==== NAVBAR ==== */
+
+.navbar {
+    background-color: #0d0d0d;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.navbar h1 {
+    font-size: 22px;
+    font-weight: 600;
+    color: #4e8cff;
 }
 
-.App-link {
-  color: #61dafb;
+.navbar div button {
+    background: none;
+    border: none;
+    color: #4e8cff;
+    font-size: 15px;
+    font-weight: 500;
+    margin-left: 25px;
+    cursor: pointer;
+    transition: 0.3s;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.navbar div button:hover {
+    color: #fff;
+}
+
+
+/* ==== SEARCH BAR ==== */
+
+.search-box {
+    display: flex;
+    justify-content: center;
+    margin: 30px auto;
+    max-width: 600px;
+    background-color: #2c2c2c;
+    border-radius: 6px;
+    padding: 8px;
+}
+
+.search-box input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 16px;
+    padding: 10px;
+    outline: none;
+}
+
+.search-box button {
+    background-color: #e50914;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.search-box button:hover {
+    background-color: #b0070f;
+}
+
+
+/* ==== MOVIE GRID ==== */
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 25px;
+    padding: 30px 50px;
+}
+
+
+/* ==== MOVIE CARD ==== */
+
+.movie-card {
+    background-color: #2a2a2a;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+}
+
+.movie-card:hover {
+    transform: scale(1.05);
+}
+
+.movie-card img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    border-bottom: 2px solid #333;
+}
+
+.movie-card h3 {
+    font-size: 15px;
+    margin: 10px;
+    text-align: left;
+    color: #fff;
+}
+
+.movie-card p {
+    font-size: 13px;
+    color: #aaa;
+    margin: 0 10px 10px;
+    text-align: left;
+}
+
+.movie-card button {
+    display: block;
+    width: calc(100% - 20px);
+    margin: 10px auto 15px;
+    padding: 8px;
+    border: none;
+    border-radius: 4px;
+    background-color: #4e8cff;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.movie-card button:hover {
+    background-color: #356fde;
+}
+
+
+/* ==== TITLES ==== */
+
+h2 {
+    text-align: center;
+    color: #ffffff;
+    margin-top: 10px;
+}
+
+
+/* ==== EMPTY MESSAGES ==== */
+
+p {
+    color: #bbb;
+}
+
+
+/* ==== BACK BUTTON ==== */
+
+.back-btn {
+    display: block;
+    margin: 20px auto 50px;
+    background-color: #4e8cff;
+    color: #fff;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background-color: #3a6cd4;
+}
+
+
+/* ✅ Animated message popup */
+
+.message-popup {
+    position: fixed;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #4e8cff;
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    animation: fadeInOut 2s ease-in-out;
+    z-index: 9999;
+}
+
+@keyframes fadeInOut {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -10px);
+    }
+    15% {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+    85% {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -10px);
+    }
 }
